@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Groupe Kikar+ | Présentation</title>
+    
+    <!-- Polices -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuration Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        kikar: {
+                            dark: '#0F172A',
+                            primary: '#2563EB',
+                            accent: '#7C3AED',
+                        }
+                    },
+                    backgroundImage: {
+                        'kikar-gradient': 'linear-gradient(135deg, #9333ea 0%, #ef4444 50%, #f97316 100%)',
+                        'kikar-glow': 'radial-gradient(circle at center, rgba(147, 51, 234, 0.15) 0%, rgba(0,0,0,0) 70%)',
+                        'kikar-mesh': 'radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%)'
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'orbit': 'orbit 40s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'connect': 'connect 2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: { 'from': { opacity: 0, transform: 'translateY(20px)' }, 'to': { opacity: 1, transform: 'translateY(0)' } },
+                        orbit: { '0%': { transform: 'rotate(0deg)' }, '100%': { transform: 'rotate(360deg)' } },
+                        float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } },
+                        connect: { '0%': { width: '0%', opacity: 0 }, '50%': { width: '100%', opacity: 1 }, '100%': { width: '100%', opacity: 0 } }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #FFFFFF; color: #0F172A; overflow: hidden; }
+        
+        /* Navigation Dots */
+        .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: #CBD5E1; transition: all 0.3s; cursor: pointer; }
+        .nav-dot.active { width: 24px; background: #0F172A; border-radius: 4px; }
+        
+        /* Slides Styling */
+        .slide { display: none; height: 100vh; width: 100vw; flex-direction: column; justify-content: center; align-items: center; padding: 2rem; position: absolute; top: 0; left: 0; }
+        .slide.active { display: flex; animation: fadeIn 0.5s ease-out; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Text Gradient Utility */
+        .text-gradient {
+            background: linear-gradient(135deg, #9333ea 0%, #ef4444 50%, #f97316 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+        }
+        
+        /* Dark Glass Card */
+        .glass-card-dark {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .orbit-item {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform-origin: -160px; /* Distance from center */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Background Decoration -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+        <div class="absolute top-[-20%] right-[-10%] w-[800px] h-[800px] bg-purple-100 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-pulse-slow"></div>
+        <div class="absolute bottom-[-20%] left-[-10%] w-[600px] h-[600px] bg-orange-100 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-pulse-slow" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="fixed bottom-8 left-1/2 transform -translate-x-1/2 flex items-center space-x-4 z-50">
+        <button onclick="prevSlide()" class="p-2 rounded-full hover:bg-slate-100 transition text-slate-400 hover:text-slate-800"><i class="ph ph-caret-left text-xl"></i></button>
+        <div id="dots-container" class="flex space-x-2"></div>
+        <button onclick="nextSlide()" class="p-2 rounded-full hover:bg-slate-100 transition text-slate-400 hover:text-slate-800"><i class="ph ph-caret-right text-xl"></i></button>
+    </div>
+
+    <!-- Logo Fixed -->
+    <div class="fixed top-8 left-8 z-50">
+        <span class="font-display font-bold text-2xl tracking-tight">kikar<span class="text-orange-500">+</span></span>
+    </div>
+
+    <!-- SLIDE 1: INTRO -->
+    <div class="slide active" id="slide-1">
+        <div class="text-center max-w-5xl mx-auto animate-fade-in-up">
+            <div class="inline-flex items-center px-4 py-2 rounded-full border border-slate-200 bg-white shadow-sm mb-8">
+                <span class="flex h-2 w-2 rounded-full bg-orange-500 mr-2 animate-pulse"></span>
+                <span class="text-sm font-medium text-slate-600">Rejoignez le Groupe</span>
+            </div>
+            <h1 class="font-display font-bold text-6xl md:text-8xl leading-tight text-slate-900 mb-6">
+                Le Groupe<br>
+                <span class="text-gradient">Kikar+</span>
+            </h1>
+            <p class="font-sans text-xl md:text-2xl text-slate-500 max-w-2xl mx-auto leading-relaxed">
+                Plus qu'un réseau, un groupe de croissance.<br>
+                L'union fait la force, littéralement.
+            </p>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: THE PROBLEM (COLD OUTREACH IS DEAD) -->
+    <div class="slide" id="slide-2">
+        <div class="max-w-6xl mx-auto w-full flex flex-col items-center">
+            <h2 class="font-display font-bold text-4xl md:text-5xl text-center mb-16 text-slate-900 animate-fade-in-up">
+                La prospection a changé.
+            </h2>
+            
+            <div class="flex flex-col md:flex-row items-center gap-12 w-full justify-center">
+                <!-- OLD WAY -->
+                <div class="glass-card p-10 rounded-3xl w-full md:w-1/3 opacity-60 hover:opacity-100 transition duration-500 grayscale hover:grayscale-0">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-bold text-slate-400 uppercase tracking-widest text-sm">Avant</span>
+                        <i class="ph-fill ph-robot text-3xl text-slate-400"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl mb-4 text-slate-500">Cold Outreach</h3>
+                    <ul class="space-y-3 text-slate-400">
+                        <li class="flex items-center"><i class="ph-bold ph-x mr-2"></i> Cold Emailing saturé</li>
+                        <li class="flex items-center"><i class="ph-bold ph-x mr-2"></i> LinkedIn automatisé</li>
+                        <li class="flex items-center"><i class="ph-bold ph-x mr-2"></i> Taux de réponse < 1%</li>
+                    </ul>
+                </div>
+
+                <!-- VS ICON -->
+                <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 font-bold z-10">
+                    VS
+                </div>
+
+                <!-- NEW WAY -->
+                <div class="glass-card p-10 rounded-3xl w-full md:w-1/3 border-2 border-purple-500 shadow-xl shadow-purple-100 transform scale-105">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-bold text-purple-600 uppercase tracking-widest text-sm">Maintenant</span>
+                        <i class="ph-fill ph-handshake text-3xl text-purple-600"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl mb-4 text-slate-900">Humain & Réseau</h3>
+                    <ul class="space-y-3 text-slate-600 font-medium">
+                        <li class="flex items-center"><i class="ph-fill ph-check-circle text-green-500 mr-2"></i> Recommandation Chaude</li>
+                        <li class="flex items-center"><i class="ph-fill ph-check-circle text-green-500 mr-2"></i> Mise en commun clients</li>
+                        <li class="flex items-center"><i class="ph-fill ph-check-circle text-green-500 mr-2"></i> Taux de conversion > 30%</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: FULL SERVICE (UPDATED ORBIT) -->
+    <div class="slide overflow-hidden" id="slide-3">
+        <div class="max-w-5xl mx-auto w-full text-center relative z-10">
+            <h2 class="font-display font-bold text-5xl text-slate-900 mb-6">
+                Ne perdez plus d'AO<br>face aux géants.
+            </h2>
+            <p class="text-xl text-slate-500 mb-4 max-w-2xl mx-auto">
+                Le Groupe Kikar+ vous permet de répondre "Full Service".
+            </p>
+
+            <div class="relative w-[600px] h-[600px] mx-auto mt-12 hidden md:block scale-90">
+                <!-- Orbits Rings -->
+                <div class="absolute inset-0 border border-slate-100 rounded-full"></div>
+                <div class="absolute inset-20 border border-slate-100 rounded-full"></div>
+                
+                <!-- Central Node (YOU) -->
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-slate-900 rounded-full flex items-center justify-center shadow-2xl z-20">
+                    <span class="text-white font-display font-bold text-lg">VOTRE<br>AGENCE</span>
+                </div>
+
+                <!-- Orbiting Items (Expertise) -->
+                <div class="absolute inset-0 animate-orbit">
+                    <!-- Item 1 -->
+                    <div class="absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/2 w-20 h-20 bg-white border border-slate-200 shadow-lg rounded-full flex flex-col items-center justify-center transform -rotate-90">
+                        <i class="ph-bold ph-tiktok-logo text-black text-xl"></i>
+                        <span class="text-[9px] font-bold mt-1">TIKTOK</span>
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-20 h-20 bg-white border border-slate-200 shadow-lg rounded-full flex flex-col items-center justify-center transform -rotate-180">
+                        <i class="ph-bold ph-package text-orange-500 text-xl"></i>
+                        <span class="text-[9px] font-bold mt-1">PACKAGING</span>
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="absolute top-1/2 left-0 -translate-y-1/2 -translate-x-1/2 w-20 h-20 bg-white border border-slate-200 shadow-lg rounded-full flex flex-col items-center justify-center transform -rotate-270">
+                        <i class="ph-bold ph-magnifying-glass text-blue-500 text-xl"></i>
+                        <span class="text-[9px] font-bold mt-1">SEO</span>
+                    </div>
+                    <!-- Item 4 -->
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 bg-white border border-slate-200 shadow-lg rounded-full flex flex-col items-center justify-center">
+                        <i class="ph-bold ph-confetti text-pink-500 text-xl"></i>
+                        <span class="text-[9px] font-bold mt-1">EVENT</span>
+                    </div>
+                </div>
+
+                <!-- Orbiting Items Inner (More Expertise) -->
+                <div class="absolute inset-20 animate-orbit" style="animation-direction: reverse; animation-duration: 30s;">
+                     <!-- Item 5 -->
+                     <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-white border border-slate-200 shadow-lg rounded-full flex flex-col items-center justify-center">
+                        <i class="ph-bold ph-pen-nib text-purple-500"></i>
+                        <span class="text-[8px] font-bold mt-1">BRANDING</span>
+                    </div>
+                    <!-- Item 6 -->
+                    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-16 h-16 bg-white border border-slate-200 shadow-lg rounded-full flex flex-col items-center justify-center">
+                        <i class="ph-bold ph-article text-green-500"></i>
+                        <span class="text-[8px] font-bold mt-1">CONTENT</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: THE UPSELL CHAIN (NEW) -->
+    <div class="slide" id="slide-4">
+        <div class="max-w-6xl mx-auto w-full">
+            <h2 class="font-display font-bold text-4xl md:text-5xl text-center mb-12 text-slate-900">
+                L'Effet Domino<br><span class="text-gradient">Mise en commun des clients</span>
+            </h2>
+            
+            <p class="text-center text-slate-500 mb-16 max-w-2xl mx-auto">
+                Vos clients actuels ont d'autres besoins. Allons chercher cet upsell ensemble.
+            </p>
+
+            <div class="flex flex-col md:flex-row justify-between items-center relative gap-8">
+                <!-- Chain 1 -->
+                <div class="flex flex-col items-center relative z-10">
+                    <div class="w-24 h-24 bg-blue-50 border-2 border-blue-200 rounded-2xl flex flex-col items-center justify-center mb-4">
+                        <i class="ph-fill ph-magnifying-glass text-3xl text-blue-600 mb-2"></i>
+                        <span class="font-bold text-xs text-blue-900">AGENCE A</span>
+                        <span class="text-[10px] text-blue-600">Expert SEO</span>
+                    </div>
+                    <div class="bg-slate-100 px-4 py-2 rounded-lg text-sm text-slate-600 font-medium">A un Client</div>
+                </div>
+
+                <!-- Arrow -->
+                <div class="flex-1 h-1 bg-slate-200 relative hidden md:block">
+                    <div class="absolute right-0 -top-1.5 w-3 h-3 bg-slate-200 rotate-45"></div>
+                    <div class="absolute top-4 left-1/2 -translate-x-1/2 text-xs text-slate-400 font-bold bg-white px-2">Besoin de Contenu</div>
+                </div>
+
+                <!-- Chain 2 -->
+                <div class="flex flex-col items-center relative z-10">
+                    <div class="w-24 h-24 bg-green-50 border-2 border-green-200 rounded-2xl flex flex-col items-center justify-center mb-4">
+                        <i class="ph-fill ph-article text-3xl text-green-600 mb-2"></i>
+                        <span class="font-bold text-xs text-green-900">AGENCE B</span>
+                        <span class="text-[10px] text-green-600">Expert Content</span>
+                    </div>
+                     <div class="bg-slate-100 px-4 py-2 rounded-lg text-sm text-slate-600 font-medium">Récupère le lead</div>
+                </div>
+
+                <!-- Arrow -->
+                <div class="flex-1 h-1 bg-slate-200 relative hidden md:block">
+                    <div class="absolute right-0 -top-1.5 w-3 h-3 bg-slate-200 rotate-45"></div>
+                    <div class="absolute top-4 left-1/2 -translate-x-1/2 text-xs text-slate-400 font-bold bg-white px-2">Besoin d'Event</div>
+                </div>
+
+                 <!-- Chain 3 -->
+                 <div class="flex flex-col items-center relative z-10">
+                    <div class="w-24 h-24 bg-pink-50 border-2 border-pink-200 rounded-2xl flex flex-col items-center justify-center mb-4">
+                        <i class="ph-fill ph-confetti text-3xl text-pink-600 mb-2"></i>
+                        <span class="font-bold text-xs text-pink-900">AGENCE C</span>
+                        <span class="text-[10px] text-pink-600">Expert Event</span>
+                    </div>
+                     <div class="bg-slate-100 px-4 py-2 rounded-lg text-sm text-slate-600 font-medium">Récupère le lead</div>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center">
+                <span class="inline-block bg-slate-900 text-white px-6 py-2 rounded-full font-bold text-sm">
+                    1 Client initial = 3 Deals générés dans le groupe
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: MINI-POOLS (SECTOR STRATEGY) -->
+    <div class="slide bg-slate-50" id="slide-5">
+        <div class="max-w-6xl mx-auto w-full">
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <div class="flex-1">
+                    <div class="inline-flex items-center px-4 py-2 rounded-full border border-purple-200 bg-purple-50 text-purple-700 font-bold text-xs mb-6 uppercase tracking-wider">
+                        Stratégie Verticale
+                    </div>
+                    <h2 class="font-display font-bold text-4xl md:text-5xl text-slate-900 mb-6">
+                        Les Mini-Pools Sectoriels
+                    </h2>
+                    <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                        On ne vend pas "une agence", on vend une solution sectorielle. Kikar organise des <strong>Workshops</strong> pour créer des offres groupées.
+                    </p>
+                    
+                    <div class="glass-card p-6 rounded-2xl border-l-4 border-purple-500 bg-white">
+                        <h4 class="font-bold text-slate-900 mb-2 flex items-center"><i class="ph-fill ph-student text-purple-500 mr-2"></i> Exemple : Le Pool Éducation</h4>
+                        <p class="text-sm text-slate-500 mb-4">
+                            5 Agences (Branding + TikTok + Event + Media + Landing Page) s'unissent pour créer le "Pack Écoles Supérieures".
+                        </p>
+                        <div class="flex items-center justify-between bg-slate-100 p-3 rounded-lg">
+                            <span class="text-xs font-bold text-slate-500">POTENTIEL :</span>
+                            <span class="text-sm font-bold text-slate-900">5 Agences x 5 Clients = <span class="text-purple-600">25 Prospects chauds</span></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex-1 flex justify-center">
+                    <div class="relative w-80 h-80">
+                        <!-- Center Pack -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-slate-900 rounded-2xl flex flex-col items-center justify-center shadow-2xl z-20">
+                            <span class="text-white font-display font-bold text-xl">PACK<br>EDU</span>
+                        </div>
+                        <!-- Agencies -->
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-16 bg-white shadow-lg rounded-full flex items-center justify-center font-bold text-xs">AG 1</div>
+                        <div class="absolute top-1/4 right-0 w-16 h-16 bg-white shadow-lg rounded-full flex items-center justify-center font-bold text-xs">AG 2</div>
+                        <div class="absolute bottom-1/4 right-0 w-16 h-16 bg-white shadow-lg rounded-full flex items-center justify-center font-bold text-xs">AG 3</div>
+                        <div class="absolute bottom-1/4 left-0 w-16 h-16 bg-white shadow-lg rounded-full flex items-center justify-center font-bold text-xs">AG 4</div>
+                        <div class="absolute top-1/4 left-0 w-16 h-16 bg-white shadow-lg rounded-full flex items-center justify-center font-bold text-xs">AG 5</div>
+                        
+                        <!-- Connecting Lines -->
+                        <svg class="absolute inset-0 w-full h-full z-0 pointer-events-none stroke-slate-300" style="stroke-width: 2;">
+                            <line x1="50%" y1="50%" x2="50%" y2="10%" />
+                            <line x1="50%" y1="50%" x2="90%" y2="25%" />
+                            <line x1="50%" y1="50%" x2="90%" y2="75%" />
+                            <line x1="50%" y1="50%" x2="10%" y2="75%" />
+                            <line x1="50%" y1="50%" x2="10%" y2="25%" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: HUMAN & EVENTS -->
+    <div class="slide" id="slide-6">
+        <div class="max-w-6xl mx-auto w-full text-center">
+            <h2 class="font-display font-bold text-4xl md:text-6xl mb-12 text-slate-900">
+                L'Humain au centre du deal
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- DINNER -->
+                <div class="glass-card p-8 rounded-3xl hover:-translate-y-2 transition duration-300 bg-white">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6 text-orange-600">
+                        <i class="ph-fill ph-wine text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Dîners Croisés</h3>
+                    <p class="text-slate-500 text-sm mb-4">
+                        1 Agence hôte + 4 Agences invitées.<br>
+                        Chacun vient avec 1 client.
+                    </p>
+                    <div class="bg-orange-50 text-orange-800 text-xs font-bold py-2 px-4 rounded-full inline-block">
+                        1 Client apporté = 4 Prospects rencontrés
+                    </div>
+                </div>
+
+                <!-- WHATSAPP -->
+                <div class="glass-card p-8 rounded-3xl hover:-translate-y-2 transition duration-300 bg-white">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 text-green-600">
+                        <i class="ph-fill ph-whatsapp-logo text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Réactivité Totale</h3>
+                    <p class="text-slate-500 text-sm mb-4">
+                        Un groupe WhatsApp privé pour échanger des leads, poser des questions et trouver un partenaire en 5 minutes.
+                    </p>
+                </div>
+
+                <!-- ACADEMY -->
+                <div class="glass-card p-8 rounded-3xl hover:-translate-y-2 transition duration-300 bg-white">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6 text-blue-600">
+                        <i class="ph-fill ph-presentation-chart text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Kikar Academy</h3>
+                    <p class="text-slate-500 text-sm mb-4">
+                        Talks & Events pour optimiser votre façon de pitcher et mieux convertir vos briefs.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: SECURITY (Updated Wording) -->
+    <div class="slide bg-slate-900 text-white relative overflow-hidden" id="slide-7">
+        <!-- Background Mesh -->
+        <div class="absolute inset-0 bg-kikar-mesh opacity-60"></div>
+        
+        <div class="max-w-4xl mx-auto w-full relative z-10 text-center">
+            <div class="inline-flex items-center px-4 py-2 rounded-full border border-slate-700 bg-slate-800/50 backdrop-blur-sm mb-8 text-green-400">
+                <i class="ph-fill ph-lock-key mr-2"></i>
+                <span class="text-sm font-semibold uppercase tracking-wider">Confiance Totale</span>
+            </div>
+            
+            <h2 class="font-display font-bold text-5xl mb-8 leading-tight">
+                Nous sécurisons la mise en relation.
+            </h2>
+            <p class="text-slate-300 text-xl mb-12 max-w-2xl mx-auto">
+                Pas de mauvaises surprises. Le Groupe Kikar+ encadre la collaboration pour que vous puissiez présenter votre partenaire en toute sérénité.
+            </p>
+            
+            <div class="flex flex-col md:flex-row justify-center gap-8">
+                <div class="bg-slate-800/50 p-6 rounded-2xl border border-slate-700 flex items-center text-left">
+                    <div class="mr-4 bg-purple-500/20 p-3 rounded-lg"><i class="ph-fill ph-shield-check text-2xl text-purple-400"></i></div>
+                    <div>
+                        <div class="font-bold text-lg">Protection Client</div>
+                        <div class="text-slate-400 text-sm">Règles de non-sollicitation claires.</div>
+                    </div>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-2xl border border-slate-700 flex items-center text-left">
+                    <div class="mr-4 bg-blue-500/20 p-3 rounded-lg"><i class="ph-fill ph-seal-check text-2xl text-blue-400"></i></div>
+                    <div>
+                        <div class="font-bold text-lg">Agences Vérifiées</div>
+                        <div class="text-slate-400 text-sm">Sélection sur la qualité et la santé financière.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: PRICING -->
+    <div class="slide" id="slide-8">
+        <div class="max-w-5xl mx-auto w-full">
+            <h2 class="font-display font-bold text-4xl text-center mb-12">Deux façons de scaler</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+                <!-- Club Offer -->
+                <div class="border border-slate-200 rounded-3xl p-8 hover:border-slate-300 transition bg-white flex flex-col">
+                    <h3 class="font-display font-bold text-2xl text-slate-900">Kikar Club</h3>
+                    <div class="mt-4 mb-6">
+                        <span class="text-4xl font-bold tracking-tight">300€</span><span class="text-slate-500">/mois</span>
+                    </div>
+                    <p class="text-sm text-slate-500 mb-8">Pour rejoindre le groupe et sécuriser votre production.</p>
+                    
+                    <ul class="space-y-4 mb-8 flex-1">
+                        <li class="flex items-center text-slate-600">
+                            <i class="ph-fill ph-check text-slate-900 mr-3"></i> Accès au Groupe & Dîners
+                        </li>
+                        <li class="flex items-center text-slate-600">
+                            <i class="ph-fill ph-check text-slate-900 mr-3"></i> Commission apporteur (4%)
+                        </li>
+                        <li class="flex items-center text-slate-600">
+                            <i class="ph-fill ph-check text-slate-900 mr-3"></i> Sécurisation Kikar
+                        </li>
+                    </ul>
+                    <button class="w-full py-3 rounded-full border-2 border-slate-900 text-slate-900 font-bold hover:bg-slate-50 transition">
+                        Rejoindre le Groupe
+                    </button>
+                </div>
+
+                <!-- Growth Offer -->
+                <div class="border-2 border-purple-500 rounded-3xl p-8 relative bg-slate-50/50 flex flex-col shadow-xl shadow-purple-100 transform scale-105">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-purple-600 to-orange-500 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
+                        Recommandé
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-slate-900">Kikar Growth</h3>
+                    <div class="mt-4 mb-6">
+                        <span class="text-4xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-orange-500">500€</span><span class="text-slate-500">/mois</span>
+                    </div>
+                    <p class="text-sm text-slate-500 mb-8">Pour les agences qui veulent chasser en meute.</p>
+                    
+                    <ul class="space-y-4 mb-8 flex-1">
+                        <li class="flex items-center text-slate-900 font-medium">
+                            <div class="mr-3 p-1 bg-purple-100 rounded-full text-purple-600"><i class="ph-bold ph-check"></i></div> 
+                            Tout le pack Club +
+                        </li>
+                        <li class="flex items-center text-slate-900 font-medium">
+                            <div class="mr-3 p-1 bg-purple-100 rounded-full text-purple-600"><i class="ph-bold ph-users-three"></i></div> 
+                            Accès aux Mini-Pools (Packs)
+                        </li>
+                        <li class="flex items-center text-slate-900 font-medium">
+                            <div class="mr-3 p-1 bg-purple-100 rounded-full text-purple-600"><i class="ph-bold ph-database"></i></div> 
+                            50 Leads Data/Mois (CMO)
+                        </li>
+                        <li class="flex items-center text-slate-900 font-medium">
+                            <div class="mr-3 p-1 bg-purple-100 rounded-full text-purple-600"><i class="ph-bold ph-lightning"></i></div> 
+                            Priorité sur les Leads entrants
+                        </li>
+                    </ul>
+                    <button class="w-full py-3 rounded-full bg-slate-900 text-white font-bold hover:bg-slate-800 transition shadow-lg hover:shadow-xl">
+                        Commencer à Scaler
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: CLOSING -->
+    <div class="slide" id="slide-9">
+        <div class="text-center animate-fade-in-up">
+            <h2 class="font-display font-bold text-6xl md:text-7xl mb-8 text-slate-900">
+                Prêt à <span class="text-gradient">scaler ?</span>
+            </h2>
+            <p class="text-xl text-slate-500 mb-12">
+                Sans engagement. Audit de bienvenue offert.
+            </p>
+            <button class="px-12 py-5 bg-slate-900 text-white rounded-full font-bold text-xl hover:scale-105 transition duration-300 shadow-2xl shadow-slate-300">
+                On démarre maintenant
+            </button>
+            <p class="mt-8 text-sm text-slate-400">
+                Le Groupe Kikar+ &copy; 2025
+            </p>
+        </div>
+    </div>
+
+    <!-- SCRIPT LOGIC -->
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dotsContainer = document.getElementById('dots-container');
+
+        // Initialize Dots
+        slides.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('nav-dot');
+            if (index === 0) dot.classList.add('active');
+            dot.onclick = () => showSlide(index);
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.nav-dot');
+
+        function showSlide(index) {
+            // Remove active class from current
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+
+            // Update Index
+            currentSlide = index;
+            if (currentSlide >= slides.length) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = slides.length - 1;
+
+            // Add active class to new
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+</html>
